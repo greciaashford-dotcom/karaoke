@@ -107,3 +107,5 @@ Crear una aplicación web full-stack premium y moderna para **Okume Karaoke**, p
 1. Notificaciones de nuevas reservas al equipo por email o WhatsApp.
 2. Exportación Excel de reservas y filtros por fecha.
 3. Cola compartida por QR para cada mesa.
+## 2026-06 — Cola de canciones
+- La cola del panel admin muestra el nombre de quien pide la cancion (fallback a la ficha del cliente por email, si no "Invitado").

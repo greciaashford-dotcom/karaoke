@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Clock, Mail, Music4, Trash2, Undo2 } from "lucide-react";
+import { Check, Clock, Mail, Music4, Trash2, Undo2, User } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/api/client";
 
@@ -36,6 +36,7 @@ export default function AdminSongQueue() {
         <p data-testid={`queue-artist-${item.id}`}>{item.artist || "—"}</p>
       </div>
       <div className="queue-meta">
+        <span data-testid={`queue-name-${item.id}`}><User /> {(item.name || "").trim() || "Invitado"}</span>
         <span data-testid={`queue-email-${item.id}`}><Mail /> {item.email}</span>
         <span><Clock /> {new Date(item.createdAt).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}</span>
       </div>

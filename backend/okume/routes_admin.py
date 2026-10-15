@@ -318,7 +318,15 @@ async def create_campaign(request: Request):
 async def list_song_requests(request: Request):
     requested = request.query_params.get("date") or ""
     date = requested if re.fullmatch(r"\d{4}-\d{2}-\d{2}", requested) else madrid_date_key()
-    items = await get_db().songRequests.find({"dateKey": date}, {"_id": 0}).sort([("status", 1), ("createdAt", 1)]).to_list(length=None)
+    db = get_db()
+    items = await db.songRequests.find({"dateKey": date}, {"_id": 0}).sort([("status", 1), ("createdAt", 1)]).to_list(length=None)
+    missing = sorted({item["email"] for item in items if not (item.get("name") or "").strip() and item.get("email")})
+    if missing:
+        clients = await db.clients.find({"email": {"$in": missing}}, {"_id": 0, "email": 1, "name": 1}).to_list(length=None)
+        names = {c["email"]: (c.get("name") or "").strip() for c in clients}
+        for item in items:
+            if not (item.get("name") or "").strip():
+                item["name"] = names.get(item.get("email"), "")
     return {"items": items, "date": date}
 
 
