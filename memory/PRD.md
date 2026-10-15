@@ -109,3 +109,7 @@ Crear una aplicación web full-stack premium y moderna para **Okume Karaoke**, p
 3. Cola compartida por QR para cada mesa.
 ## 2026-06 — Cola de canciones
 - La cola del panel admin muestra el nombre de quien pide la cancion (fallback a la ficha del cliente por email, si no "Invitado").
+
+## 2026-06 — Importacion masiva de clientes
+- Importados 103 clientes del Excel (hoja "Clientes (Nombres Persona)") con source=peticion-cancion; bienvenida enviada a los 103 (0 fallos) y todos en el ciclo de 130h.
+- Scripts reutilizables: backend/scripts/import_clients_xlsx.py y backend/scripts/send_pending_welcome.py
