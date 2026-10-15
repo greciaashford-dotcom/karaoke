@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Download, FileUp, Search, UserPlus } from "lucide-react";
+import { Download, FileUp, MailPlus, Search, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/api/client";
 import { sourceLabels } from "./labels";
@@ -8,6 +8,16 @@ export const ClientsToolbar = ({ filters, onChange, onAdd, onRefresh }) => {
   const fileRef = useRef(null);
   const [importing, setImporting] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [sendingWelcome, setSendingWelcome] = useState(false);
+
+  const sendWelcomePending = async () => {
+    if (!window.confirm("Se enviará el correo de bienvenida a todos los clientes suscritos que aún no lo han recibido. ¿Continuar?")) return;
+    setSendingWelcome(true);
+    try {
+      const { data } = await api.post("/admin/clients/welcome-pending", null, { params: filters.source ? { source: filters.source } : {} });
+      toast.success(`Enviando bienvenida a ${data.pending} clientes. Tardará unos minutos.`, { duration: 7000 });
+    } catch (error) { toast.error(error.response?.data?.error || "No se pudo enviar la bienvenida"); } finally { setSendingWelcome(false); }
+  };
 
   const exportExcel = async () => {
     setExporting(true);
@@ -53,6 +63,7 @@ export const ClientsToolbar = ({ filters, onChange, onAdd, onRefresh }) => {
         <input ref={fileRef} type="file" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={importExcel} hidden data-testid="clients-import-input" />
         <button type="button" className="admin-chip" onClick={() => fileRef.current?.click()} disabled={importing} data-testid="clients-import-button"><FileUp /> {importing ? "Importando…" : "Importar Excel"}</button>
         <button type="button" className="admin-chip" onClick={exportExcel} disabled={exporting} data-testid="clients-export-button"><Download /> {exporting ? "Generando…" : "Exportar Excel"}</button>
+        <button type="button" className="admin-chip" onClick={sendWelcomePending} disabled={sendingWelcome} data-testid="clients-welcome-pending-button"><MailPlus /> {sendingWelcome ? "Enviando…" : "Enviar bienvenida pendientes"}</button>
         <button type="button" className="admin-save" onClick={onAdd} data-testid="clients-add-button"><UserPlus /> Añadir cliente</button>
       </div>
     </div>

@@ -10,7 +10,7 @@ from pymongo import ReturnDocument
 from .auth import require_admin
 from .common import ApiError, clean, is_email, madrid_date_key, now_iso, read_json, to_int
 from .database import get_db
-from .emails import build_client, next_followup_iso, send_campaign_email
+from .emails import build_client, next_followup_iso, send_campaign_email, send_welcome_email
 from .excel_utils import build_clients_workbook, parse_clients_workbook
 
 log = logging.getLogger("okume.admin")
@@ -218,6 +218,31 @@ async def import_clients(file: UploadFile | None = File(None)):
         await db.clients.insert_one(client)
         summary["created"] += 1
     return summary
+
+
+async def _run_pending_welcome(emails: list[str]) -> None:
+    db = get_db()
+    for email in emails:
+        client = await db.clients.find_one({"email": email}, {"_id": 0})
+        if not client or client.get("welcomeSentAt") or client.get("subscribed") is False:
+            continue
+        try:
+            if await send_welcome_email(db, client):
+                stamp = now_iso()
+                await db.clients.update_one({"email": email}, {"$set": {"welcomeSentAt": stamp, "lastEmailAt": stamp}})
+        except Exception as error:
+            log.error("[welcome-pending] %s: %s", email, error)
+        await asyncio.sleep(0.7)
+
+
+@router.post("/clients/welcome-pending")
+async def send_pending_welcome(request: Request):
+    criteria = {"subscribed": True, "welcomeSentAt": None, **({"source": clean(request.query_params.get("source"), 40)} if clean(request.query_params.get("source"), 40) else {})}
+    pending = await get_db().clients.find(criteria, {"_id": 0, "email": 1}).to_list(length=None)
+    if not pending:
+        raise ApiError(400, "No hay clientes pendientes de bienvenida")
+    asyncio.create_task(_run_pending_welcome([c["email"] for c in pending]))
+    return JSONResponse({"pending": len(pending)}, status_code=202)
 
 
 @router.post("/clients", status_code=201)

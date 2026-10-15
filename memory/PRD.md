@@ -113,3 +113,8 @@ Crear una aplicación web full-stack premium y moderna para **Okume Karaoke**, p
 ## 2026-06 — Importacion masiva de clientes
 - Importados 103 clientes del Excel (hoja "Clientes (Nombres Persona)") con source=peticion-cancion; bienvenida enviada a los 103 (0 fallos) y todos en el ciclo de 130h.
 - Scripts reutilizables: backend/scripts/import_clients_xlsx.py y backend/scripts/send_pending_welcome.py
+
+## 2026-06 — Bienvenida pendientes
+- Nuevo endpoint POST /api/admin/clients/welcome-pending (202, envio async con 0.7s de retardo) y boton "Enviar bienvenida pendientes" en el panel de Clientes.
+- Excel listo para importar en produccion: frontend/public/okume-clientes-importar.xlsx (105 contactos, hoja unica).
+- Importante: preview usa MongoDB local y produccion usa Atlas; los datos NO se comparten.
