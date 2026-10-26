@@ -118,3 +118,5 @@ Crear una aplicación web full-stack premium y moderna para **Okume Karaoke**, p
 - Nuevo endpoint POST /api/admin/clients/welcome-pending (202, envio async con 0.7s de retardo) y boton "Enviar bienvenida pendientes" en el panel de Clientes.
 - Excel listo para importar en produccion: frontend/public/okume-clientes-importar.xlsx (105 contactos, hoja unica).
 - Importante: preview usa MongoDB local y produccion usa Atlas; los datos NO se comparten.
+
+- Cola de canciones: el nombre de quien pide la cancion tambien se muestra en movil (linea .queue-requester bajo el artista).

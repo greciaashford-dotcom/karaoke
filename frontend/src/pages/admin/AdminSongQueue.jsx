@@ -34,6 +34,7 @@ export default function AdminSongQueue() {
       <div className="queue-info">
         <h3 data-testid={`queue-title-${item.id}`}>{item.title}</h3>
         <p data-testid={`queue-artist-${item.id}`}>{item.artist || "—"}</p>
+        <p className="queue-requester" data-testid={`queue-requester-${item.id}`}><User /> {(item.name || "").trim() || "Invitado"}</p>
       </div>
       <div className="queue-meta">
         <span data-testid={`queue-name-${item.id}`}><User /> {(item.name || "").trim() || "Invitado"}</span>
