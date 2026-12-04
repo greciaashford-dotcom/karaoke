@@ -85,6 +85,14 @@
 .queue-col-title{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:22px;margin:0 0 16px}
 .queue-col-title svg{width:20px;color:var(--coral)}
 .queue-list{display:grid;gap:8px}
+.footer-credit{grid-column:1/-1;border-top:1px solid var(--line);padding-top:26px}
+.footer-credit a{display:inline-flex!important;align-items:center;gap:14px;margin:0!important;font-size:13px;color:rgba(248,239,210,.6);transition:color .25s,opacity .25s}
+.footer-credit a:hover{color:var(--cream)}
+.footer-credit img{width:120px;height:auto;opacity:.85;transition:opacity .25s}
+.footer-credit a:hover img{opacity:1}
+.footer-credit strong{font-weight:600;color:rgba(248,239,210,.85)}
+@media(max-width:560px){.footer-credit a{flex-direction:column;align-items:flex-start;gap:10px}}
+
 .queue-item{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:16px;background:#fff;padding:14px 16px;border-left:3px solid var(--green)}
 .queue-item.is-played{opacity:.62;border-left-color:#b7c0b8}
 .queue-item.is-played .queue-info h3{text-decoration:line-through}

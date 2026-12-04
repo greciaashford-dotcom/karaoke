@@ -1,6 +1,6 @@
 import { Facebook, Instagram, MapPin, MessageCircle, Music2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ADDRESS_LINE_1, ADDRESS_LINE_2, CATALOG_PATH, MAPS_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/constants";
+import { ADDRESS_LINE_1, ADDRESS_LINE_2, AGENCY_LOGO, CATALOG_PATH, MAPS_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/constants";
 
 export const SiteFooter = ({ logoUrl }) => (
   <footer className="site-footer" data-testid="site-footer">
@@ -23,6 +23,12 @@ export const SiteFooter = ({ logoUrl }) => (
         <a href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok" data-testid="footer-tiktok-link"><Music2 /></a>
         <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" data-testid="footer-facebook-link"><Facebook /></a>
       </div>
+    </div>
+    <div className="footer-credit" data-testid="footer-credit">
+      <a href="https://destacaenlinea.com" target="_blank" rel="noreferrer noopener" aria-label="Destaca en Línea LLC" data-testid="footer-credit-link">
+        <img src={AGENCY_LOGO} alt="Destaca en Línea LLC" width="132" height="42" loading="lazy" data-testid="footer-credit-logo" />
+        <span>Diseñado y desarrollado por <strong>Destaca en Línea LLC</strong></span>
+      </a>
     </div>
     <div className="footer-bottom">
       <span data-testid="footer-copyright">© 2026 Okume Karaoke</span>

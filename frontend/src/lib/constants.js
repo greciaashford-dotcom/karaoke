@@ -7,4 +7,5 @@ export const ADDRESS_LINE_2 = "28028 Madrid";
 export const MAPS_URL = "https://maps.google.com/?q=Calle+de+Coslada+14,+28028+Madrid";
 export const MAPS_EMBED_URL = "https://www.google.com/maps?q=Calle+de+Coslada+14,+28028+Madrid&hl=es&z=16&output=embed";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("¡Hola Okume! Quiero información para reservar una mesa.")}`;
+export const AGENCY_LOGO = "https://customer-assets-agu9un31.emergentagent.net/job_karaoke-experience/artifacts/467d0028bc5da7d7_destaca-en-linea-logo-transparente.png";
 export const DEFAULT_LOGO = "https://assets.zyrosite.com/A1a5zx5q1vs656b0/logo_okume_karaoke-removebg-preview-Yyv0x9rkzXcyLOyo.png";

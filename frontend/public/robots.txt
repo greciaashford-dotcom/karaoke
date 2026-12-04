@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /baja
+
+Sitemap: https://okumekaraoke.com/sitemap.xml
