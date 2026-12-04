@@ -120,3 +120,10 @@ Crear una aplicación web full-stack premium y moderna para **Okume Karaoke**, p
 - Importante: preview usa MongoDB local y produccion usa Atlas; los datos NO se comparten.
 
 - Cola de canciones: el nombre de quien pide la cancion tambien se muestra en movil (linea .queue-requester bajo el artista).
+
+## 2026-12 — SEO pre-render + footer agencia
+- frontend/scripts/prerender.js se ejecuta tras `craco build`: genera build/<ruta>/index.html para /, /canciones-karaoke-madrid, /privacidad, /terminos, /cookies con title, description, canonical, Open Graph, JSON-LD (NightClub + BreadcrumbList) y contenido HTML estatico dentro de #root.
+- Genera sitemap.xml y robots.txt con dominio https://okumekaraoke.com (admin y /baja excluidos). Copias estaticas en frontend/public para la vista previa.
+- Dominio configurable con REACT_APP_SITE_URL.
+- Footer: credito "Disenado y desarrollado por Destaca en Linea LLC" con logo y enlace a destacaenlinea.com (data-testid footer-credit).
+- Test iteration_5.json: frontend 100%, sin bloqueantes.

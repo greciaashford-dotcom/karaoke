@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only test of the Destaca en Línea footer credit plus a regression check of the public pages and admin, on the dev preview. Footer credit (footer-credit, footer-credit-link -> https://destacaenlinea.com target=_blank rel=noreferrer noopener, footer-credit-logo naturalWidth=935, loads) checked on /, /canciones-karaoke-madrid, /privacidad, /terminos and /cookies at 1920px and 390px. On mobile the logo (y=513) sits above the text (y=569), both start at x=27 and nothing scrolls sideways (scrollWidth=390). The home page shows the hero and 7 sections. Each legal page shows its title and content (2.1k-3.3k characters). The catalog search for 'bohemian' returned 20 results, and a song request went through with the success state shown. /sitemap.xml (application/xml) lists the 5 public URLs on https://okumekaraoke.com with no /admin. /robots.txt disallows /admin and /baja and points to the sitemap. Admin login with the owner account works. /admin/cola shows the requester's name: queue-name-{id} is visible on desktop (queue-requester hidden), and queue-requester-{id} is visible on mobile at 390px. No JS page errors and no API 5xx responses.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home - reviews section ('Noches que dejan huella')", "issues": ["Shows a large empty area in headless Chromium. It is the Elfsight third-party widget and probably didn't load in the test environment. Check in a real browser; this has no link to the footer change."]},
+      {"screen": "Admin mobile (390px)", "issues": ["Already there before this change: the 'OKUME' text in the collapsed sidebar is cut off by the sidebar width.", "Queue date filter uses the browser's native date input instead of the shadcn calendar (also already there)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "No blocking issues. Optional: check the Elfsight reviews widget renders in production, and tidy the cut-off 'OKUME' text in the collapsed admin sidebar on mobile."
+  ],
+  "critical_code_review_comments": [
+    "SiteFooter credit is built correctly: rel='noreferrer noopener', alt text, explicit width/height and lazy loading on the logo. AGENCY_LOGO is a hardcoded external CDN URL in constants.js; it works, but a copy in /public would remove the dependency on third-party hosting.",
+    "prerender.js writes sitemap.xml/robots.txt into build/. Public copies also exist in frontend/public. Keep both in sync, or let prerender be the only source, so they don't drift.",
+    "Dev-preview document.title is the same on every route ('Okume Karaoke | Madrid canta diferente'). This is expected because per-route meta is only applied by the production prerender, as the review notes."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "skipped (frontend only)", "frontend": "100%"},
+  "test_credentials": "achat.revente.paris20@gmail.com / OkumeAdmin2026! (worked)",
+  "seed_data_creation": "Created 1 song request (Bohemian Rhapsody, name TEST_Tester Footer, email test.okume.footer.qa@gmail.com). The request auto-created client 29243169-38ed-40ac-a2fa-7414a3ac88c0 and a welcome email was sent to that made-up gmail address. Both were deleted by id (204); no other data was touched.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Footer credit, sitemap/robots and the requester name in the admin queue all checked. A song request auto-creates a client (source=cancion) and sends a welcome email. Delete both via DELETE /api/admin/song-requests/{id} and DELETE /api/admin/clients/{id}. Prerendered HTML is not served in the dev preview; check it only from the yarn build output."
+}
